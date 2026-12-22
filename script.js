@@ -10,6 +10,8 @@ const FILTERS = ["all", "pending", "done"];
 
 // Page elements, found once so the code below can reuse them.
 const themeButton = document.querySelector("#theme-toggle");
+const clockDisplay = document.querySelector("#clock");
+const offlineBanner = document.querySelector("#offline-banner");
 const greetingText = document.querySelector("#greeting");
 const nameInput = document.querySelector("#name-input");
 const saveNameButton = document.querySelector("#save-name");
@@ -23,6 +25,7 @@ const filterButtons = document.querySelectorAll(".button-filter");
 // The task list always lives in this variable, and the filter chosen in the address bar.
 let tasks = [];
 let currentFilter = "all";
+let clockTimerId = null;
 
 // ---------------------------------------------------------------------------
 // Storage helpers: every read and write of stored data goes through these two.
@@ -258,6 +261,27 @@ function renderTasks() {
 }
 
 // ---------------------------------------------------------------------------
+// Feature 4: the clock and the offline banner
+// ---------------------------------------------------------------------------
+
+function showClock() {
+  clockDisplay.textContent = new Date().toLocaleTimeString();
+}
+
+// Only one clock timer may ever run: if one is already going, it is stopped first.
+function startClock() {
+  if (clockTimerId !== null) {
+    window.clearInterval(clockTimerId);
+  }
+  showClock();
+  clockTimerId = window.setInterval(showClock, 1000);
+}
+
+function showConnectionStatus() {
+  offlineBanner.hidden = navigator.onLine;
+}
+
+// ---------------------------------------------------------------------------
 // Starting the page
 // ---------------------------------------------------------------------------
 
@@ -272,6 +296,9 @@ function startDashboard() {
 
   currentFilter = readFilterFromAddress();
   renderTasks();
+
+  startClock();
+  showConnectionStatus();
 
   themeButton.addEventListener("click", toggleTheme);
   saveNameButton.addEventListener("click", saveName);
@@ -290,6 +317,9 @@ function startDashboard() {
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => setFilter(button.dataset.filter));
   });
+
+  window.addEventListener("online", showConnectionStatus);
+  window.addEventListener("offline", showConnectionStatus);
 }
 
 startDashboard();
