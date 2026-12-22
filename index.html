@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+        content="width=device-width,initial-scale=1.0">
+        <title>CryptoVault Dashboard</title>
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23f5a623%22/%3E%3Cpath d=%22M11 21l10-10M11 11h10v10%22 stroke=%22%23111118%22 stroke-width=%222.5%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+        <link rel="stylesheet"
+        href="style.css">
+    </head>
+    <body>
+        <p id="offline-banner" class="offline-banner" hidden>You are offline. Your changes are still saved on this device.</p>
+        <div class="container">
+            <aside class="sidebar">
+                <h2>CryptoVault</h2>
+                <nav>
+                    <a href="index.html" class="active">Dashboard</a>
+                    <a href="#">Markets</a>
+                    <a href="#">Wallet</a>
+                    <a href="settings.html">Settings</a>
+                </nav>
+            </aside>
+            <main class="main-content">
+                <header class="topbar">
+                    <input type="search" placeholder="Search">
+                    <div class="user">
+                        <span id="clock" class="clock">--:--:--</span>
+                        <button id="theme-toggle" type="button">Switch to dark</button>
+                        <span>🔔</span>
+                        <span>Habiba</span>
+                    </div>
+                </header>
+                <section class="welcome">
+                    <h1>Dashboard</h1>
+                    <p>Welcome Back! Here's your portfolio overview.</p>
+                    <p id="greeting" class="greeting">Welcome, student!</p>
+                    <div class="name-box">
+                        <label for="name-input">Your name</label>
+                        <input id="name-input" type="text" autocomplete="off" placeholder="Type your name">
+                        <button id="save-name" type="button">Save name</button>
+                        <button id="forget-name" type="button" class="secondary">Forget me</button>
+                    </div>
+                </section>
+                <section class="statistics">
+                    <div class="stat-card">
+                        <h3>Total Balance</h3>
+                        <p>$24,500</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total profit</h3>
+                        <p>+$3,200</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>pending Orders</h3>
+                        <p>12</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Assets</h3>
+                        <p>8</p>
+                    </div>
+                </section>
+                <section class="tasks-panel">
+                    <h3>Tasks</h3>
+                    <form id="task-form" class="task-form">
+                        <label for="task-input">New task</label>
+                        <input id="task-input" type="text" autocomplete="off" placeholder="What do you need to do?">
+                        <button id="add-task" type="submit">Add task</button>
+                    </form>
+                    <div class="filters" role="group" aria-label="Filter tasks">
+                        <button class="button-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                        <button class="button-filter" type="button" data-filter="pending" aria-pressed="false">Pending</button>
+                        <button class="button-filter" type="button" data-filter="done" aria-pressed="false">Done</button>
+                    </div>
+                    <ul id="task-list" class="task-list"></ul>
+                    <p id="task-empty" class="empty-message">No tasks yet.</p>
+                </section>
+                <section class="crypto-cards">
+                    <div class="crypto-card">
+                        <h3>Bitcoin (BTC/USD)</h3>
+                        <p>$67,500</p>
+                        <span>+2.5%</span>
+                    </div>
+                    <div class="crypto-card">
+                        <h3>Ethereum (ETH/USD)</h3>
+                        <p>$3,500</p>
+                        <span>+1.8%</span>
+                    </div>
+                </section>
+                <section class="additional-cards">
+                    <div class="info-card">
+                        <h3>Asset Allocation</h3>
+                        <p>60% Bitcoin</p>
+                        <p>40% Ethereum</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Portfolio Health</h3>
+                        <p>85% Excellent</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Risk Level</h3>
+                        <p>Low Risk</p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </body>
+</html>
