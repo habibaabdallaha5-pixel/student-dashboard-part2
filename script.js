@@ -3,12 +3,35 @@
 
 const THEME_KEY = "student-dashboard:theme";
 const NAME_KEY = "student-dashboard:name";
+const TASKS_KEY = "student-dashboard:tasks";
 
 const themeButton = document.querySelector("#theme-toggle");
 const greetingText = document.querySelector("#greeting");
 const nameInput = document.querySelector("#name-input");
 const saveNameButton = document.querySelector("#save-name");
 const forgetNameButton = document.querySelector("#forget-name");
+
+// ---------------------------------------------------------------------------
+// Storage helpers: every read and write of stored data goes through these two.
+// ---------------------------------------------------------------------------
+
+function loadJSON(key, fallback) {
+  try {
+    const rawValue = localStorage.getItem(key);
+    return rawValue === null ? fallback : JSON.parse(rawValue);
+  } catch (error) {
+    console.warn("Could not read " + key + " from localStorage.", error);
+    return fallback;
+  }
+}
+
+function saveJSON(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (error) {
+    console.warn("Could not save " + key + " to localStorage.", error);
+  }
+}
 
 // The theme and the name are plain text, so they are read and written directly.
 function readText(key, fallback) {
